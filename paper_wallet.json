@@ -1,6 +1,6 @@
 {
     "rule_version": "v2_sell5_buy15_nov15",
-    "balance": 76000.0,
+    "balance": 73000.0,
     "open_trades": {
         "EMA-5/15|BTCUSD_1h": {
             "strategy": "SELL-5EMA / BUY-15EMA",
@@ -58,9 +58,9 @@
             "entry_ts": 1796052900
         }
     },
-    "total_trades": 750,
+    "total_trades": 753,
     "wins": 121,
-    "losses": 629,
-    "last_checked_ts": 1796064036,
-    "last_checked": "01-Dec 12:15 AM IST"
+    "losses": 632,
+    "last_checked_ts": 1796067974,
+    "last_checked": "01-Dec 01:21 AM IST"
 }
