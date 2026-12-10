@@ -14,9 +14,8 @@ TG_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TG_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# फिक्स शुरुआती समय: 15 नवंबर 2026 सुबह 10:00 AM IST
 START_FROM_TS = int(datetime(2026, 11, 15, 10, 0, 0, tzinfo=IST).timestamp())
-RULE_VERSION = "v2_sell5_buy15_nov15"
+RULE_VERSION = "v3_sell5_buy15_no5mbuy_fixed"
 
 def fmt_ist(ts):
     return datetime.fromtimestamp(int(ts), tz=IST).strftime("%d-%b %I:%M %p IST")
@@ -42,7 +41,6 @@ def load_wallet():
                     return data
         except Exception:
             pass
-    # नए नियम के साथ 15 नवंबर सुबह 10:00 AM से फ्रेश रीसेट
     if os.path.exists(LOG_FILE):
         os.remove(LOG_FILE)
     return {
@@ -71,7 +69,7 @@ def fetch_candles(symbol, resolution, sec, since_ts):
     r = requests.get(url, timeout=15).json()
     if not r.get("success") or not r.get("result"):
         return None
-    df = pd.DataFrame(r["result"]).sort_values("time").reset_index(drop=True)
+    df = pd.DataFrame(r["result"]).drop_duplicates(subset=["time"]).sort_values("time").reset_index(drop=True)
     df["ema5"] = df["close"].ewm(span=5, adjust=False).mean()
     df["ema15"] = df["close"].ewm(span=15, adjust=False).mean()
     return df
@@ -89,27 +87,29 @@ for sym in SYMBOLS:
         if df is None or len(df) < 20:
             continue
 
-        # 1. खुले ट्रेड को चेक करें
+        resume_ts = last_ts
+
+        # 1. पहले से खुले ट्रेड को चेक करें
         if key in wallet["open_trades"]:
             t = wallet["open_trades"][key]
             entry_ts = int(t.get("entry_ts", last_ts))
-            active_df = df[df["time"] >= entry_ts]
-            hit, pnl, hit_time = None, 0.0, now_str
+            active_df = df[df["time"] > entry_ts]
+            hit, pnl, hit_time, exit_candle_ts = None, 0.0, now_str, entry_ts
 
             for _, row in active_df.iterrows():
                 if t["side"] == "SELL":
                     if float(row["high"]) >= t["sl"]:
-                        hit, pnl, hit_time = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(row["time"])
+                        hit, pnl, hit_time, exit_candle_ts = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(row["time"]), int(row["time"])
                         break
                     elif float(row["low"]) <= t["target"]:
-                        hit, pnl, hit_time = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(row["time"])
+                        hit, pnl, hit_time, exit_candle_ts = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(row["time"]), int(row["time"])
                         break
                 else:
                     if float(row["low"]) <= t["sl"]:
-                        hit, pnl, hit_time = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(row["time"])
+                        hit, pnl, hit_time, exit_candle_ts = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(row["time"]), int(row["time"])
                         break
                     elif float(row["high"]) >= t["target"]:
-                        hit, pnl, hit_time = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(row["time"])
+                        hit, pnl, hit_time, exit_candle_ts = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(row["time"]), int(row["time"])
                         break
 
             if hit:
@@ -118,6 +118,7 @@ for sym in SYMBOLS:
                 if pnl > 0: wallet["wins"] += 1
                 else: wallet["losses"] += 1
                 del wallet["open_trades"][key]
+                resume_ts = exit_candle_ts + sec
                 log_trade({
                     "Exit_Time": hit_time, "Strategy": "SELL-5EMA / BUY-15EMA", "Symbol": sym, "TF": tf,
                     "Side": t["side"], "Entry": t["entry"], "SL": t["sl"], "Target": t["target"],
@@ -133,27 +134,29 @@ for sym in SYMBOLS:
             else:
                 continue
 
-        # 2. 15 नवंबर 10:00 AM से आगे की कैंडल्स स्कैन करें (SELL: 5 EMA | BUY: 15 EMA)
-        for idx in range(15, len(df)):
+        # 2. नई कैंडल्स स्कैन करें (while लूप ताकि ट्रेड बंद होने तक ओवरलैप न हो)
+        idx = 15
+        while idx < len(df):
             if key in wallet["open_trades"]:
                 break
             brk = df.iloc[idx]
             brk_ts = int(brk["time"])
-            if brk_ts < last_ts or brk_ts < START_FROM_TS:
+            if brk_ts < resume_ts or brk_ts < START_FROM_TS:
+                idx += 1
                 continue
 
             alert = df.iloc[idx - 1]
             side, entry, sl, target = None, 0.0, 0.0, 0.0
 
-            # SELL केवल 5 EMA पर
+            # SELL: सभी टाइमफ्रेम (5m, 15m, 1h) पर 5 EMA
             if float(alert["low"]) > float(alert["ema5"]) and float(brk["low"]) < float(alert["low"]):
                 entry, sl = float(alert["low"]), float(alert["high"])
                 risk = sl - entry
                 if risk > 0:
                     side, target = "SELL", round(entry - (risk * RR_RATIO), 2)
 
-            # BUY केवल 15 EMA पर (5 EMA पर कभी नहीं)
-            elif float(alert["high"]) < float(alert["ema15"]) and float(brk["high"]) > float(alert["high"]):
+            # BUY: केवल 15m और 1h पर 15 EMA (5m पर BUY पूरी तरह बंद!)
+            elif tf != "5m" and float(alert["high"]) < float(alert["ema15"]) and float(brk["high"]) > float(alert["high"]):
                 entry, sl = float(alert["high"]), float(alert["low"])
                 risk = entry - sl
                 if risk > 0:
@@ -161,23 +164,23 @@ for sym in SYMBOLS:
 
             if side:
                 brk_time_str = fmt_ist(brk_ts)
-                future_df = df.iloc[idx:]
-                closed_status, closed_pnl, exit_time_str = None, 0.0, None
+                closed_status, closed_pnl, exit_time_str, exit_idx = None, 0.0, None, idx
 
-                for _, frow in future_df.iterrows():
+                for j in range(idx, len(df)):
+                    frow = df.iloc[j]
                     if side == "SELL":
                         if float(frow["high"]) >= sl:
-                            closed_status, closed_pnl, exit_time_str = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(frow["time"])
+                            closed_status, closed_pnl, exit_time_str, exit_idx = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(frow["time"]), j
                             break
                         elif float(frow["low"]) <= target:
-                            closed_status, closed_pnl, exit_time_str = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(frow["time"])
+                            closed_status, closed_pnl, exit_time_str, exit_idx = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(frow["time"]), j
                             break
                     else:
                         if float(frow["low"]) <= sl:
-                            closed_status, closed_pnl, exit_time_str = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(frow["time"])
+                            closed_status, closed_pnl, exit_time_str, exit_idx = "SL HIT ❌", -RISK_PER_TRADE, fmt_ist(frow["time"]), j
                             break
                         elif float(frow["high"]) >= target:
-                            closed_status, closed_pnl, exit_time_str = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(frow["time"])
+                            closed_status, closed_pnl, exit_time_str, exit_idx = "TARGET HIT 🎯", RISK_PER_TRADE * RR_RATIO, fmt_ist(frow["time"]), j
                             break
 
                 if closed_status:
@@ -190,6 +193,9 @@ for sym in SYMBOLS:
                         "Side": side, "Entry": round(entry, 2), "SL": round(sl, 2), "Target": target,
                         "Status": closed_status, "PnL_Rs": closed_pnl, "Balance_Rs": round(wallet["balance"], 2)
                     })
+                    # ट्रेड बंद होने वाली कैंडल के ठीक बाद से अगला सिग्नल खोजें (कोई डुप्लीकेट नहीं)
+                    idx = exit_idx + 1
+                    continue
                 else:
                     wallet["open_trades"][key] = {
                         "strategy": "SELL-5EMA / BUY-15EMA", "side": side,
@@ -204,6 +210,8 @@ for sym in SYMBOLS:
                         f"SL: <b>{round(sl, 2)}</b> | Target (1:5): <b>{target}</b>\n"
                         f"Entry Time: {brk_time_str}"
                     )
+                    break
+            idx += 1
 
-wallet["last_checked_ts"] = now_ts - 300
+wallet["last_checked_ts"] = now_ts
 save_wallet(wallet)
