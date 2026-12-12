@@ -1,6 +1,6 @@
 {
     "rule_version": "v3_sell5_buy15_no5mbuy_fixed",
-    "balance": 110000.0,
+    "balance": 98000.0,
     "open_trades": {
         "EMA-5/15|BTCUSD_1h": {
             "strategy": "SELL-5EMA / BUY-15EMA",
@@ -27,40 +27,51 @@
         "EMA-5/15|BTCUSD_5m": {
             "strategy": "SELL-5EMA / BUY-15EMA",
             "side": "SELL",
-            "entry": 46885.0,
-            "sl": 46967.5,
-            "target": 46472.5,
+            "entry": 47434.0,
+            "sl": 47620.0,
+            "target": 46504.0,
             "risk_rs": 1000.0,
             "reward_rs": 5000.0,
-            "time": "11-Dec 03:45 PM IST",
-            "entry_ts": 1796984100
+            "time": "12-Dec 07:05 AM IST",
+            "entry_ts": 1797039300
         },
         "EMA-5/15|BTCUSD_15m": {
             "strategy": "SELL-5EMA / BUY-15EMA",
             "side": "BUY",
-            "entry": 46434.0,
-            "sl": 46238.0,
-            "target": 47414.0,
+            "entry": 46025.0,
+            "sl": 45630.5,
+            "target": 47997.5,
             "risk_rs": 1000.0,
             "reward_rs": 5000.0,
-            "time": "11-Dec 01:45 PM IST",
-            "entry_ts": 1796976900
+            "time": "11-Dec 08:45 PM IST",
+            "entry_ts": 1797002100
+        },
+        "EMA-5/15|ETHUSD_5m": {
+            "strategy": "SELL-5EMA / BUY-15EMA",
+            "side": "SELL",
+            "entry": 1456.85,
+            "sl": 1461.7,
+            "target": 1432.6,
+            "risk_rs": 1000.0,
+            "reward_rs": 5000.0,
+            "time": "12-Dec 07:05 AM IST",
+            "entry_ts": 1797039300
         },
         "EMA-5/15|ETHUSD_15m": {
             "strategy": "SELL-5EMA / BUY-15EMA",
             "side": "BUY",
-            "entry": 1436.8,
-            "sl": 1430.6,
-            "target": 1467.8,
+            "entry": 1424.25,
+            "sl": 1410.85,
+            "target": 1491.25,
             "risk_rs": 1000.0,
             "reward_rs": 5000.0,
-            "time": "11-Dec 01:45 PM IST",
-            "entry_ts": 1796976900
+            "time": "11-Dec 08:45 PM IST",
+            "entry_ts": 1797002100
         }
     },
-    "total_trades": 476,
-    "wins": 81,
-    "losses": 395,
-    "last_checked_ts": 1796986309,
-    "last_checked": "11-Dec 04:21 PM IST"
+    "total_trades": 494,
+    "wins": 82,
+    "losses": 412,
+    "last_checked_ts": 1797047349,
+    "last_checked": "12-Dec 09:19 AM IST"
 }
