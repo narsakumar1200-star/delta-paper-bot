@@ -1,6 +1,6 @@
 {
     "rule_version": "v3_sell5_buy15_no5mbuy_fixed",
-    "balance": 47000.0,
+    "balance": 38000.0,
     "open_trades": {
         "EMA-5/15|BTCUSD_1h": {
             "strategy": "SELL-5EMA / BUY-15EMA",
@@ -27,29 +27,40 @@
         "EMA-5/15|BTCUSD_5m": {
             "strategy": "SELL-5EMA / BUY-15EMA",
             "side": "SELL",
-            "entry": 44862.0,
-            "sl": 45518.0,
-            "target": 41582.0,
+            "entry": 45845.0,
+            "sl": 45976.0,
+            "target": 45190.0,
             "risk_rs": 1000.0,
             "reward_rs": 5000.0,
-            "time": "18-Dec 08:20 PM IST",
-            "entry_ts": 1797605400
+            "time": "19-Dec 12:05 AM IST",
+            "entry_ts": 1797618900
         },
-        "EMA-5/15|ETHUSD_5m": {
+        "EMA-5/15|BTCUSD_15m": {
             "strategy": "SELL-5EMA / BUY-15EMA",
             "side": "SELL",
-            "entry": 1459.4,
-            "sl": 1487.35,
-            "target": 1319.65,
+            "entry": 45755.5,
+            "sl": 45976.0,
+            "target": 44653.0,
             "risk_rs": 1000.0,
             "reward_rs": 5000.0,
-            "time": "18-Dec 08:20 PM IST",
-            "entry_ts": 1797605400
+            "time": "19-Dec 12:15 AM IST",
+            "entry_ts": 1797619500
+        },
+        "EMA-5/15|ETHUSD_15m": {
+            "strategy": "SELL-5EMA / BUY-15EMA",
+            "side": "SELL",
+            "entry": 1498.35,
+            "sl": 1509.55,
+            "target": 1442.35,
+            "risk_rs": 1000.0,
+            "reward_rs": 5000.0,
+            "time": "18-Dec 10:30 PM IST",
+            "entry_ts": 1797613200
         }
     },
-    "total_trades": 767,
+    "total_trades": 776,
     "wins": 119,
-    "losses": 648,
-    "last_checked_ts": 1797607335,
-    "last_checked": "18-Dec 08:52 PM IST"
+    "losses": 657,
+    "last_checked_ts": 1797623592,
+    "last_checked": "19-Dec 01:23 AM IST"
 }
