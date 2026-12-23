@@ -1,32 +1,32 @@
 {
     "rule_version": "v5_multi_rr_sell5_nov15",
-    "balance": 147000.0,
+    "balance": 153000.0,
     "best_rr": "1:10",
     "total_trades": 859,
-    "wins": 151,
-    "losses": 708,
+    "wins": 152,
+    "losses": 707,
     "multi_rr_summary": {
         "1:3": {
-            "pnl": -49000.0,
-            "balance": 51000.0,
-            "win_rate": 23.93
+            "pnl": -45000.0,
+            "balance": 55000.0,
+            "win_rate": 24.02
         },
         "1:4": {
-            "pnl": -2000.0,
-            "balance": 98000.0,
-            "win_rate": 19.96
+            "pnl": 3000.0,
+            "balance": 103000.0,
+            "win_rate": 20.06
         },
         "1:5": {
-            "pnl": 47000.0,
-            "balance": 147000.0,
-            "win_rate": 17.58
+            "pnl": 53000.0,
+            "balance": 153000.0,
+            "win_rate": 17.69
         },
         "1:10": {
-            "pnl": 67000.0,
-            "balance": 167000.0,
-            "win_rate": 10.41
+            "pnl": 78000.0,
+            "balance": 178000.0,
+            "win_rate": 10.63
         }
     },
-    "last_checked_ts": 1797981521,
-    "last_checked": "23-Dec 04:48 AM IST"
+    "last_checked_ts": 1797996285,
+    "last_checked": "23-Dec 08:54 AM IST"
 }
