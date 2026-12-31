@@ -1,6 +1,6 @@
 {
     "rule_version": "v6_clean_sell5_multi_rr_dec2026",
-    "balance": 189000.0,
+    "balance": 183000.0,
     "open_trades": {
         "SELL5|BTCUSD_1h": {
             "strategy": "SELL-5EMA",
@@ -13,31 +13,31 @@
         }
     },
     "best_rr": "1:5",
-    "total_trades": 1075,
+    "total_trades": 1081,
     "wins": 194,
-    "losses": 881,
+    "losses": 887,
     "multi_rr_summary": {
         "1:3": {
-            "pnl": -36000.0,
-            "balance": 64000.0,
-            "win_rate": 24.38
+            "pnl": -47000.0,
+            "balance": 53000.0,
+            "win_rate": 24.19
         },
         "1:4": {
-            "pnl": 34000.0,
-            "balance": 134000.0,
-            "win_rate": 20.55
+            "pnl": 26000.0,
+            "balance": 126000.0,
+            "win_rate": 20.41
         },
         "1:5": {
-            "pnl": 89000.0,
-            "balance": 189000.0,
-            "win_rate": 18.05
+            "pnl": 83000.0,
+            "balance": 183000.0,
+            "win_rate": 17.95
         },
         "1:10": {
-            "pnl": 82000.0,
-            "balance": 182000.0,
-            "win_rate": 10.43
+            "pnl": 78000.0,
+            "balance": 178000.0,
+            "win_rate": 10.36
         }
     },
-    "last_checked_ts": 1798735406,
-    "last_checked": "31-Dec 10:13 PM IST"
+    "last_checked_ts": 1798755384,
+    "last_checked": "01-Jan 03:46 AM IST"
 }
