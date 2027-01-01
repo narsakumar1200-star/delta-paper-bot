@@ -1,16 +1,7 @@
 {
     "rule_version": "v6_clean_sell5_multi_rr_dec2026",
-    "balance": 188000.0,
+    "balance": 200000.0,
     "open_trades": {
-        "SELL5|BTCUSD_5m": {
-            "strategy": "SELL-5EMA",
-            "side": "SELL",
-            "entry": 49266.5,
-            "sl": 49368.5,
-            "target": 48756.5,
-            "time": "01-Jan 10:50 PM IST",
-            "entry_ts": 1798824000
-        },
         "SELL5|BTCUSD_1h": {
             "strategy": "SELL-5EMA",
             "side": "SELL",
@@ -19,43 +10,34 @@
             "target": 45639.0,
             "time": "31-Dec 07:30 AM IST",
             "entry_ts": 1798682400
-        },
-        "SELL5|ETHUSD_5m": {
-            "strategy": "SELL-5EMA",
-            "side": "SELL",
-            "entry": 1623.45,
-            "sl": 1626.95,
-            "target": 1605.95,
-            "time": "01-Jan 10:45 PM IST",
-            "entry_ts": 1798823700
         }
     },
-    "best_rr": "1:5",
-    "total_trades": 1106,
-    "wins": 199,
-    "losses": 907,
+    "best_rr": "1:10",
+    "total_trades": 1112,
+    "wins": 202,
+    "losses": 910,
     "multi_rr_summary": {
         "1:3": {
-            "pnl": -46000.0,
-            "balance": 54000.0,
-            "win_rate": 24.22
+            "pnl": -33000.0,
+            "balance": 67000.0,
+            "win_rate": 24.45
         },
         "1:4": {
-            "pnl": 30000.0,
-            "balance": 130000.0,
-            "win_rate": 20.47
+            "pnl": 44000.0,
+            "balance": 144000.0,
+            "win_rate": 20.68
         },
         "1:5": {
-            "pnl": 88000.0,
-            "balance": 188000.0,
-            "win_rate": 17.99
+            "pnl": 100000.0,
+            "balance": 200000.0,
+            "win_rate": 18.17
         },
         "1:10": {
-            "pnl": 73000.0,
-            "balance": 173000.0,
-            "win_rate": 10.27
+            "pnl": 112000.0,
+            "balance": 212000.0,
+            "win_rate": 10.88
         }
     },
-    "last_checked_ts": 1798827662,
-    "last_checked": "01-Jan 11:51 PM IST"
+    "last_checked_ts": 1798847622,
+    "last_checked": "02-Jan 05:23 AM IST"
 }
