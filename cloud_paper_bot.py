@@ -117,7 +117,7 @@ def simulate_rr(all_dfs, rr_val):
                     target = round(entry - (risk * rr_val), 2)
                     hit, pnl, exit_time, exit_idx = "OPEN", 0.0, "-", idx
 
-                    for j in range(idx, len(df)):
+                    for j in range(idx + 1, len(df)):
                         frow = df.iloc[j]
                         if float(frow["high"]) >= sl:
                             hit, pnl, exit_time, exit_idx = "SL HIT", -RISK_PER_TRADE, fmt_ist(frow["time"]), j
